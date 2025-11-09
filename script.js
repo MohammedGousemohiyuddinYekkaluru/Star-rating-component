@@ -31,8 +31,18 @@ function handleOnClick(event){
     currentTotalSelectedStars = currentRatingValue;
     handleUpdateRatingState(currentTotalSelectedStars);
     selectedRatingValue.textContent = currentTotalSelectedStars;
+    localStorage.setItem('starsSelected', String(currentTotalSelectedStars));
 }
 
 function handleMouseLeave(){
     handleUpdateRatingState(currentTotalSelectedStars);
+}
+
+
+let savedStars = localStorage.getItem('starsSelected')
+
+if(savedStars){
+    currentTotalSelectedStars = Number(savedStars);
+    handleUpdateRatingState(currentTotalSelectedStars);
+    selectedRatingValue.textContent = currentTotalSelectedStars;
 }
